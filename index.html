@@ -1,0 +1,227 @@
+posts.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Archive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>ARCHIVE</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="posts.html">Archive</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div id="all-posts" class="post-list"></div>
+</main>
+
+<footer>
+  © 2025 · Private Archive
+</footer>
+
+<script src="js/posts.js"></script>
+</body>
+</html>
+post.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>ARCHIVE ENTRY</h1>
+  <nav>
+    <a href="posts.html">← Back to Archive</a>
+  </nav>
+</header>
+
+<main class="container">
+  <article>
+    <h2 id="post-title"></h2>
+    <p class="date" id="post-date"></p>
+    <div id="post-content"></div>
+  </article>
+</main>
+
+<script src="js/posts.js"></script>
+</body>
+</html>
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Private Archive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>PRIVATE ARCHIVE</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="posts.html">Archive</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h2>Ideas, Records, Observations</h2>
+    <p>A personal archive of writings, insights, and independent research.</p>
+  </section>
+
+  <section>
+    <h3>Latest Entries</h3>
+    <div id="latest-posts" class="post-list"></div>
+  </section>
+</main>
+
+<footer>
+  © 2025 · Private Archive
+</footer>
+
+<script src="js/posts.js"></script>
+</body>
+</html>
+css/ 
+└── style.css
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #0e0e0e;
+  color: #e0e0e0;
+  line-height: 1.7;
+}
+
+.site-header {
+  padding: 30px;
+  text-align: center;
+  border-bottom: 1px solid #222;
+}
+
+.site-header h1 {
+  letter-spacing: 4px;
+  font-size: 22px;
+}
+
+nav a {
+  color: #aaa;
+  margin: 0 10px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.hero h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.post-list div {
+  padding: 20px 0;
+  border-bottom: 1px solid #222;
+}
+
+.post-list h4 {
+  margin: 0;
+}
+
+.date {
+  color: #888;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #555;
+  font-size: 12px;
+  contact.html
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>CONTACT</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="posts.html">Archive</a>
+  </nav>
+</header>
+
+<main class="container">
+  <p>Email: yourname@email.com</p>
+  <p>Instagram: @yourhandle</p>
+</main>
+
+<footer>
+  © 2025 · Private Archive
+</footer>
+
+</body>
+</html>
+ js/ 
+    └── posts.js
+    const posts = [
+  {
+    title: "First Entry",
+    date: "January 2025",
+    content: "This is an original post. Write freely and independently."
+  },
+  {
+    title: "Second Entry",
+    date: "February 2025",
+    content: "Another reflection stored in the archive."
+  }
+];
+
+// Home / Archive
+const list =
+  document.getElementById("latest-posts") ||
+  document.getElementById("all-posts");
+
+if (list) {
+  posts.forEach((post, index) => {
+    const div = document.createElement("div");
+    div.innerHTML = `
+      <h4><a href="post.html?id=${index}">${post.title}</a></h4>
+      <p class="date">${post.date}</p>
+    `;
+    list.appendChild(div);
+  });
+}
+
+// Single post
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+if (id !== null && posts[id]) {
+  document.getElementById("post-title").innerText = posts[id].title;
+  document.getElementById("post-date").innerText = posts[id].date;
+  document.getElementById("post-content").innerText = posts[id].content;
+}
